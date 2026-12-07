@@ -2938,7 +2938,7 @@ a.ai_work_card:focus-visible { outline: 2px solid #5383F6; outline-offset: 3px; 
 .ai_card_horror .ai_card_arrow { background: rgba(13, 14, 18, 0.55); }
 
 /* ============================================================
-   AI 카드 썸네일 : 명품관 도트 호러 웹게임 매장 화면
+   AI 카드 썸네일 : 도트 호러 웹게임 매장 화면
    오후 손님 2명 -> 새벽 손님(사람인 척하는 존재) 4명이 카운터 앞에 차례로 서는 장면 반복
    (images/horror-thumb.webp 무손실 애니메이션 854x502, 동작 줄이기 설정에서는 첫 장면 horror-thumb.png)
    도트 그림이 뭉개지지 않도록 image-rendering: pixelated
