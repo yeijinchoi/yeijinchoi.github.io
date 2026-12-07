@@ -2925,7 +2925,7 @@ a.ai_work_card:focus-visible { outline: 2px solid #5383F6; outline-offset: 3px; 
    밝은 화면이라 ARG 카드처럼 오버레이를 짙게
    ============================================================ */
 .ai_card_shelf .ai_card_bg {
-	background-image: url('../images/shelf-thumb.webp?v=20261207a');
+	background-image: url('../images/shelf-thumb.webp?v=20261207c');
 	background-position: 50% 40%;
 }
 .ai_card_shelf::after,
@@ -2949,7 +2949,7 @@ a.ai_work_card:focus-visible { outline: 2px solid #5383F6; outline-offset: 3px; 
 	image-rendering: pixelated;
 }
 @media (prefers-reduced-motion: reduce) {
-	.ai_card_shelf .ai_card_bg { background-image: url('../images/shelf-thumb.jpg?v=20261207a'); }
+	.ai_card_shelf .ai_card_bg { background-image: url('../images/shelf-thumb.jpg?v=20261207c'); }
 	.ai_card_horror .ai_card_bg { background-image: url('../images/horror-thumb.png?v=20261207a'); }
 }
 
