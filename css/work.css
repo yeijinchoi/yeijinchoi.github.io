@@ -404,6 +404,20 @@ body { background: #f5f6f8; }
 }
 .ai_shot img { display: block; width: 100%; height: auto; }
 
+/* 실제 사이트로 가는 링크 (나의 책장 #ai_04, p_side 안) */
+.p_live {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	min-height: 44px;
+	font-size: 14px;
+	font-weight: 700;
+	color: #5383F6;
+	text-decoration: none;
+}
+.p_live:hover { text-decoration: underline; text-underline-offset: 3px; }
+.p_live:focus-visible { outline: 2px solid #5383F6; outline-offset: 2px; border-radius: 4px; }
+
 @media screen and (max-width: 767px) {
 	.ai_gallery { width: 100%; gap: 28px; }
 	.ag_slides { height: 320px; }

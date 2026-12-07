@@ -2919,6 +2919,33 @@ a.ai_work_card:focus-visible { outline: 2px solid #5383F6; outline-offset: 3px; 
 }
 
 /* ============================================================
+   AI 카드 썸네일 : 나의 책장(중학생 독서 기록 웹) 구동 화면
+   3D 도서실 물건 호버(책장·달력·메모판·북카트) -> 책장으로 다가가기 -> 고른 책 표지 돌기 반복
+   (images/shelf-thumb.webp 애니메이션 768x480, 동작 줄이기 설정에서는 도서실 정지 이미지 shelf-thumb.jpg)
+   PC에서는 두 칸 너비 카드 : 왼쪽은 딥블랙 + 글자, 오른쪽에 밝은 구동 화면이 비치도록 가로 그라데이션
+   ============================================================ */
+.ai_card_shelf { grid-column: 1 / -1; }
+.ai_card_shelf .ai_card_bg {
+	background-image: url('../images/shelf-thumb.webp?v=20261207a');
+	background-size: auto 100%;
+	background-position: 100% 50%;
+}
+.ai_card_shelf::after {
+	background: linear-gradient(90deg, rgba(13, 14, 18, 1) 0%, rgba(13, 14, 18, 1) 46%, rgba(13, 14, 18, 0.55) 56%, rgba(13, 14, 18, 0) 70%);
+}
+.ai_card_shelf .ai_card_arrow { background: rgba(13, 14, 18, 0.55); }
+@media (prefers-reduced-motion: reduce) {
+	.ai_card_shelf .ai_card_bg { background-image: url('../images/shelf-thumb.jpg?v=20261207a'); }
+}
+@media screen and (max-width: 1024px) {
+	.ai_card_shelf .ai_card_bg { background-size: cover; background-position: 50% 40%; }
+	.ai_card_shelf::after {
+		background: linear-gradient(180deg, rgba(13, 14, 18, 0.35) 0%, rgba(13, 14, 18, 0.45) 38%, rgba(13, 14, 18, 0.9) 76%, rgba(13, 14, 18, 0.97) 100%);
+	}
+	.ai_card_shelf .ai_card_keyword { color: #fff; text-shadow: 0 1px 8px rgba(13, 14, 18, 0.7); }
+}
+
+/* ============================================================
    AI 카드 썸네일 : 커머스 상세페이지 카드 = AI 모델 컷 4장이 부드럽게 교차하는 슬라이드
    images/ai-model-1~4.webp (룩북 → 뷰티 컷 → 룩북 → 뷰티 컷), 4초마다 교차
    ============================================================ */
