@@ -193,6 +193,7 @@ yeijinchoi.github.io/
 | 그래픽 슬라이드 이미지 교체/추가 | `images/grapic-1~9.png` 덮어쓰기 (4:3 비율 권장) / 추가는 `.gs_viewport`에 `.gs_item` 복제 |
 | Mobile UI/UX 섹션 (이미지 없이 "PDF 포트폴리오에서 확인" 안내 카드 + 다운로드 버튼) | `main.html` `.Mobile_section` `.pdf_card` / 스타일 `common.css` 맨 아래 |
 | TOP 버튼 (메인·상세 5개 페이지 공통) | 각 HTML 맨 위 `<button class="top_btn_main" id="topBtn">` + `js/top-btn.js`(표시 기준 `SHOW_AFTER`) / 스타일 `common.css` 맨 아래 "TOP 버튼" 블록. 새 페이지를 만들면 같은 버튼과 스크립트를 추가 |
+| 방문자 분석 (Google Tag Manager `GTM-K328JFHN`) | 모든 HTML `<head>` 맨 위 GTM 스크립트 + `<body>` 바로 아래 noscript iframe. GA4 연결·이벤트는 GTM 콘솔(tagmanager.google.com)에서 관리. 새 페이지를 만들면 두 코드를 같이 복사 |
 | PDF 교체 | `images/240723최예진포트폴리오.pdf` |
 | 메뉴 항목 (Works 드롭다운: Web Design / Web Publishing / AI & Creative — 메인·상세 3개 페이지 모두 동일하게 유지, 모바일 드로어 목록도 같이) / 본문 Works 하단 "상세 보기" 알약 링크 `.works_more` | `main.html` `<nav>` + 모바일 드로어는 `js/mobile-nav.js`가 `nav`를 복제해 생성 → 두 곳 확인 |
 | 슬라임 동작 | `js/blob-interactive.js` + `common.css` 히어로 구간 |
