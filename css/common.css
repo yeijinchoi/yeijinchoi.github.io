@@ -3033,10 +3033,11 @@ a.ai_work_card:focus-visible { outline: 2px solid #5383F6; outline-offset: 3px; 
 }
 
 /* ============================================================
-   슬라임 마스코트 (js/slime-buddy.js) : 스크롤을 따라다니는 고정 슬라임
+   슬라임 마스코트 = 메인 TOP 버튼 (js/slime-buddy.js)
    - 히어로에서 떨어져 나오면 .buddy-on 이 켜지고 히어로 슬라임은 투명해짐
-   - 가벼운 그림자·발광은 SVG 필터 대신 그라데이션으로 (매 프레임 모양이 바뀌어도 부담이 적도록)
-   - 마우스·터치를 막지 않음(pointer-events: none)
+   - 오른쪽 아래(기존 TOP 버튼 자리)에 앉아 있고, 누르면 맨 위로 올라감
+   - 스크립트가 동작하는 동안(.buddy-ready)엔 기존 #topBtn 을 숨김 (동작 줄이기에서는 #topBtn 이 그대로 보임)
+   - 가벼운 그림자·발광은 SVG 필터 대신 그라데이션으로
    ============================================================ */
 .slime_buddy {
 	position: fixed;
@@ -3045,16 +3046,20 @@ a.ai_work_card:focus-visible { outline: 2px solid #5383F6; outline-offset: 3px; 
 	width: 400px;
 	height: 340px;
 	margin: 0;
-	z-index: 30;
-	pointer-events: none;
+	z-index: 900;
+	pointer-events: none;          /* 상자 전체는 클릭을 막지 않고, 몸통 모양(#sbHit)만 눌림 */
+	outline: none;
 	transform-origin: 50% 50%;
 	will-change: transform;
 	opacity: 0;
 	visibility: hidden;
-	transition: opacity 0.18s ease, visibility 0.18s;
+	transition: opacity 0.25s ease, visibility 0.25s;
+	-webkit-tap-highlight-color: transparent;
 }
 .slime_buddy.on { opacity: 1; visibility: visible; }
 .slime_buddy svg { position: relative; display: block; width: 400px; height: 340px; overflow: visible; }
+.slime_buddy.on #sbHit,
+.slime_buddy.on #sbBody { pointer-events: auto; cursor: pointer; }
 .slime_buddy::before,
 .slime_buddy::after { content: ""; position: absolute; pointer-events: none; }
 /* 몸 뒤 은은한 블루 발광 */
@@ -3067,12 +3072,15 @@ a.ai_work_card:focus-visible { outline: 2px solid #5383F6; outline-offset: 3px; 
 	left: 22%; bottom: 3%; width: 56%; height: 8%;
 	background: radial-gradient(closest-side, rgba(28, 64, 178, 0.26), rgba(28, 64, 178, 0) 100%);
 }
+/* 키보드로 포커스하면 몸통 둘레에 밝은 블루 테두리 */
+.slime_buddy:focus-visible #sbBody { stroke: #93C5FD; stroke-width: 10; }
 html.buddy-on .blob_stage,
 html.buddy-on .slime_talk {
 	opacity: 0 !important;
 	pointer-events: none !important;
 	transition: opacity 0.18s ease;
 }
+html.buddy-ready .top_btn_main { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
 	.slime_buddy { display: none; }
 }

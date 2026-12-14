@@ -48,7 +48,7 @@ yeijinchoi.github.io/
 │   ├── gallery-slider.js   # AI 상세 페이지 화보 슬라이드(.ag_slider): 버튼·점·스와이프, 자동재생
 │   ├── mobile-nav.js       # 모바일 3줄 햄버거 메뉴 및 아코디언 드로어 토글, 스크롤 플로팅
 │   ├── work.js             # 상세 페이지 스크롤 페이드 등 보조 스크립트
-│   ├── slime-buddy.js      # 메인 슬라임 마스코트: 히어로에서 떨어져 나와 스크롤을 따라다님(섹션별 좌우 여백 자리·몸 모양 변형·속도에 따른 찌그러짐, 동작 줄이기 시 비활성)
+│   ├── slime-buddy.js      # 메인 슬라임 마스코트 = 메인의 TOP 버튼: 스크롤 70px 이상이면 히어로 슬라임이 오른쪽 아래(기존 TOP 버튼 자리)로 내려와 앉고, 누르면 방긋·통통 튀며 맨 위로(동작 줄이기 시 비활성 → 기존 #topBtn 사용)
 │   ├── top-btn.js          # 모든 페이지 공통 TOP 버튼(#topBtn): 150px 이상 내려오면 나타나고 누르면 부드럽게 맨 위로
 │   └── jquery-3.2.1.min.js # jQuery 라이브러리
 ├── font/
@@ -193,12 +193,12 @@ yeijinchoi.github.io/
 | AI 카드 썸네일 | 커머스 카드(`.ai_card_commerce`)는 AI 모델 컷 7장 슬라이드: `images/ai-model-1·2·3·4·6·7·8.webp`(5번 삭제; 룩북 그레이 후디 → 뷰티 컷 → 룩북 화이트 후디 → 뷰티 컷 → 립틴트 화보 6 → 7 → 8, 각 30~60KB), `main.html` `.ai_card_bg` 안 `.ai_slide_1·2·3·4·6·7·8`(순서는 `common.css`의 `animation-delay`로 결정), 4초마다 교차(28초 순환, 동작 줄이기 시 1번만 정지 표시), 이미지 위치는 `common.css` 맨 아래 `.ai_slide_N`의 `background-position`. ARG 카드는 `images/arg-thumb.gif`(이스크라 구동 화면 9장면 반복: 메일 알림→로그인(이름 정하기)→받은메일함→메일→검색 첫 화면→다나 메신저 대화→검색어 "바르니아" 입력(2컷)→검색 결과, 868×520, 약 160KB, 공통 팔레트 128색) + 동작 줄이기용 정지 이미지 `images/arg-thumb.jpg`(검색 첫 화면). 최신 게임(2026-11-20 기준 `aaa8daf`)으로 갱신함. 캡처 방법: 게임 `index.html`을 Playwright 뷰포트 868×520으로 열어 메일 아이콘→시작하기→안내창 "확인했어요"→첫 메일→링크 순서로 진행(BGM 위젯 숨김, 이름 칸 선택 해제). 원본 게임은 GitHub `yeijinchoi/iskra-arg`(`index.html`)이고, 게임이 바뀌면 같은 장면으로 다시 캡처해 GIF만 교체. 카드는 2열로 커머스·ARG / 나의 책장·도트 호러 순서. **나의 책장 카드(`.ai_card_shelf`)**: `images/shelf-thumb.webp`(애니메이션 WebP 768×480, 약 250KB: GIF로는 1MB가 넘어 WebP 사용, 2026-12-07 진짜 표지·책등 예시 책으로 다시 찍음) + 동작 줄이기용 `shelf-thumb.jpg`. 캡처: `rabbit/index.html`을 Playwright 1280×800으로 열어 `#loadDemo`로 예시 책을 넣고 아래 알림(`#banner`) 숨김 → 도서실에서 책장·달력·메모판·북카트 호버(도서실은 (150,125)-(1080,706) 잘라 냄) → 책장 클릭 확대 → 책장 페이지에서 책 하나 선택(표지 돌기). **도트 호러 카드(`.ai_card_horror`, 게임 '방문 일정을 말씀해 주세요', 저장소 `yeijinchoi/chuu`, 라이브 `https://jeanychoi.com/chuu/`)**: `images/horror-thumb.webp`(무손실 애니메이션 854×502, 약 54KB, `image-rendering: pixelated`) + 정지 `horror-thumb.png`. 캡처: 게임 디버그 화면 `?debug=1&c=손님id&shift=afternoon|dawn&mood=…`(`.debug-label,.debug-hint,.bgm-toggle` 숨김)을 1280×720으로 열어 매장 영역 (24,16) 854×502만 잘라 냄, 손님 순서 hanyeoreum → kang → marsh → actor → faceless(dread) → colour(collapse) |
 | 그래픽 슬라이드 이미지 교체/추가 | `images/grapic-1~9.png` 덮어쓰기 (4:3 비율 권장) / 추가는 `.gs_viewport`에 `.gs_item` 복제 |
 | Mobile UI/UX 섹션 (이미지 없이 "PDF 포트폴리오에서 확인" 안내 카드 + 다운로드 버튼) | `main.html` `.Mobile_section` `.pdf_card` / 스타일 `common.css` 맨 아래 |
-| TOP 버튼 (메인·상세 5개 페이지 공통) | 각 HTML 맨 위 `<button class="top_btn_main" id="topBtn">` + `js/top-btn.js`(표시 기준 `SHOW_AFTER`) / 스타일 `common.css` 맨 아래 "TOP 버튼" 블록. 새 페이지를 만들면 같은 버튼과 스크립트를 추가 |
+| TOP 버튼 (메인·상세 5개 페이지 공통, **메인은 슬라임 마스코트가 대신하고 `#topBtn` 은 동작 줄이기용 대체**) | 각 HTML 맨 위 `<button class="top_btn_main" id="topBtn">` + `js/top-btn.js`(표시 기준 `SHOW_AFTER`) / 스타일 `common.css` 맨 아래 "TOP 버튼" 블록. 새 페이지를 만들면 같은 버튼과 스크립트를 추가 |
 | 방문자 분석 (Google Tag Manager `GTM-K328JFHN`) | 모든 HTML `<head>` 맨 위 GTM 스크립트 + `<body>` 바로 아래 noscript iframe. GA4 연결·이벤트는 GTM 콘솔(tagmanager.google.com)에서 관리. 새 페이지를 만들면 두 코드를 같이 복사 |
 | PDF 교체 | `images/240723최예진포트폴리오.pdf` |
 | 메뉴 항목 (Works 드롭다운: Web Design / Web Publishing / AI & Creative — 메인·상세 3개 페이지 모두 동일하게 유지, 모바일 드로어 목록도 같이) / 본문 Works 하단 "상세 보기" 알약 링크 `.works_more` | `main.html` `<nav>` + 모바일 드로어는 `js/mobile-nav.js`가 `nav`를 복제해 생성 → 두 곳 확인 |
 | 슬라임 동작 | `js/blob-interactive.js` + `common.css` 히어로 구간 |
-| 슬라임 마스코트(스크롤 따라다니기) 자리·크기·모양 | `js/slime-buddy.js` 맨 위 `SLOTS`(섹션 선택자·`side` 좌우 여백·`y` 화면 높이 비율·`w` 몸통 폭·`shape`·`look`·`smile`)와 `SHAPES`(몸 모양 파라미터) / 스타일 `common.css` 맨 아래 "슬라임 마스코트" 블록. 스크롤 60px 이상이면 히어로 슬라임이 투명해지고(`html.buddy-on`) 마스코트가 이어받음. 좌우 여백이 좁은 태블릿·모바일은 가장자리에 40px로 걸쳐 있음. 섹션 선택자를 바꾸면 SLOTS 도 같이 수정 |
+| 슬라임 마스코트(메인 TOP 버튼 대신 앉아 있는 슬라임) | `js/slime-buddy.js`: 크기·위치는 맨 위 `SIZE`(몸통 폭 데스크톱 60/모바일 52px)·`MARGIN`(가장자리 거리 30/16px, 기존 TOP 버튼 자리), 나타나는 기준 `HERO_LEAVE`(70px)·복귀 `HERO_RETURN`(30px). 스타일 `common.css` 맨 아래 "슬라임 마스코트 = 메인 TOP 버튼" 블록. 스크립트가 켜지면 `html.buddy-ready` 로 `#topBtn` 을 숨기고, 히어로 슬라임은 `html.buddy-on` 동안 투명. 마스코트는 `role=button`(Enter/Space 지원)이고 누르면 `scrollTo(0)`. 섹션을 돌아다니던 이전 방식은 "너무 정신없다"는 피드백으로 폐기(2026-12-14) |
 | 경력 n년 차 배지 | `main.html` `.career_year_badge` + `js/career-years.js` 맨 위 `CAREER_PERIODS`(경력 근무기간, 합산 개월÷12 = n년 차, 슬라임 첫 대사 `{years}`도 같이 갱신) / 스타일 `common.css` 맨 아래 |
 | 슬라임 말풍선 대사 수정 | `js/slime-talk.js` 맨 위 `SLIME_LINES` 배열 (경력이 바뀌면 같이 수정, 마지막 줄 다음엔 처음으로 순환) / 스타일은 `common.css` 맨 아래 "슬라임 토크" 블록 |
 
