@@ -2,6 +2,8 @@
 <html lang="ko">
 <head>
 	<meta charset="utf-8">
+	<!-- 로딩 화면에서 슬라임이 이어질 때(js/slime-intro.js) 첫 화면이 깜빡이지 않게 본문을 잠깐 숨김 (4초 안전장치 포함) -->
+	<script>try{if(sessionStorage.getItem("slimeIntro")&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){var h=document.documentElement;h.classList.add("intro-pending");setTimeout(function(){h.classList.remove("intro-pending","intro-hold","intro-active")},4000)}}catch(e){}</script>
 	<!-- Google Tag Manager -->
 	<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 	new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -12,7 +14,7 @@
 	<title>최예진 - 웹퍼블리셔 포트폴리오</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link rel="stylesheet" href="css/reset.css?v=20261105c" type="text/css">
-	<link rel="stylesheet" href="css/common.css?v=20261214c" type="text/css">
+	<link rel="stylesheet" href="css/common.css?v=20261214g" type="text/css">
 	<link rel="stylesheet" href="css/index.css?v=20261105c" type="text/css">
 	<link rel="shortcut icon" href="images/favicon.ico">
 	<meta property="og:type" content="website">
@@ -45,6 +47,7 @@
 	<script type="text/javascript" src="js/chat-typing.js?v=20261106c"></script>
 	<script type="text/javascript" src="js/top-btn.js?v=20261111c"></script>
 	<script type="text/javascript" src="js/slime-buddy.js?v=20261214e"></script>
+	<script type="text/javascript" src="js/slime-intro.js?v=20261214b"></script>
 
 </head>
 
@@ -112,17 +115,9 @@
 				</div>
 				<div class="visual_graphic_col">
 					<div class="blob_stage" id="blobStage" aria-label="3D 유기형 슬라임 아트 그래픽">
+						<span class="blob_aura" aria-hidden="true"></span>
 						<svg width="400" height="340" viewBox="0 0 400 340" fill="none" xmlns="http://www.w3.org/2000/svg" class="fluid_drop_svg" id="blobCore">
 							<defs>
-								<!-- 후면 은은한 대기광 (시그니처 블루) -->
-								<filter id="ambientGlow" x="-50%" y="-50%" width="200%" height="200%">
-									<feGaussianBlur stdDeviation="35" result="blur"/>
-								</filter>
-								<!-- 입체 드롭 섀도우 -->
-								<filter id="slime3dShadow" x="-30%" y="-20%" width="160%" height="160%">
-									<feDropShadow dx="0" dy="26" stdDeviation="22" flood-color="#1C40B2" flood-opacity="0.35"/>
-									<feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#5383F6" flood-opacity="0.22"/>
-								</filter>
 								<!-- 3D 슬라임 바디 리치 블루 그라데이션 -->
 								<radialGradient id="slimeBodyGrad" cx="36%" cy="30%" r="72%">
 									<stop offset="0%" stop-color="#79A9FB"/>
@@ -149,12 +144,9 @@
 								</clipPath>
 							</defs>
 
-							<!-- 1. 후면 블루 앰비언트 글로우 -->
-							<path d="M 200 48 C 260 48, 320 96, 334 168 C 344 218, 328 276, 272 292 C 238 300, 162 300, 128 292 C 72 276, 56 218, 66 168 C 80 96, 140 48, 200 48 Z" fill="#5383F6" opacity="0.38" filter="url(#ambientGlow)"/>
-
 							<!-- 2. 슬라임 몸체 (3D 메인 바디) -->
 							<g id="slimeBody">
-								<path class="fluid_main_body" d="M 200 48 C 260 48, 320 96, 334 168 C 344 218, 328 276, 272 292 C 238 300, 162 300, 128 292 C 72 276, 56 218, 66 168 C 80 96, 140 48, 200 48 Z" fill="url(#slimeBodyGrad)" filter="url(#slime3dShadow)"/>
+								<path class="fluid_main_body" d="M 200 48 C 260 48, 320 96, 334 168 C 344 218, 328 276, 272 292 C 238 300, 162 300, 128 292 C 72 276, 56 218, 66 168 C 80 96, 140 48, 200 48 Z" fill="url(#slimeBodyGrad)"/>
 
 								<!-- 클리핑 내부 반사광 -->
 								<g clip-path="url(#slimeBodyClip)">

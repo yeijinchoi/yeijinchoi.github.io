@@ -4,7 +4,8 @@
  *
  * - 진행률 = 실제로 미리 받은 파일 비율과 "최소 표시 시간(MIN_MS)" 중 느린 쪽에 맞춰 차오름
  *   (너무 빨리 끝나 깜빡 지나가지 않게 하고, 느린 네트워크에서는 실제 속도를 따라감)
- * - 다 차면 슬라임이 튀어 오르며 화면이 서서히 사라지고 main.html 로 이동 (location.replace → 뒤로가기 때 이 화면이 다시 뜨지 않음)
+ * - 다 차면 슬라임은 남고 나머지가 서서히 사라진 뒤 main.html 로 이동 (location.replace → 뒤로가기 때 이 화면이 다시 뜨지 않음)
+ * - 이동 직전 슬라임의 위치·크기를 sessionStorage('slimeIntro')에 저장 → 메인에서 js/slime-intro.js 가 같은 자리에서 히어로 자리로 이어 줌
  * - "바로 들어가기"로 언제든 건너뛸 수 있음
  * - 동작 줄이기 설정에서는 최소 표시 시간을 줄이고 전환 연출을 생략
  *
@@ -38,11 +39,26 @@
 	var disp = 0, finished = false;
 	var total = 1, loaded = 0, ready = false;   // ready: 미리 받기 목록 확정 여부
 
+	// 슬라임을 메인 히어로로 이어 주기 위해, 떠나는 순간의 위치·크기를 저장 (js/slime-intro.js 가 읽음)
+	function saveHandoff() {
+		try {
+			var svg = document.querySelector('.load_slime_body svg');
+			if (!svg || reduce) return;
+			var r = svg.getBoundingClientRect();
+			sessionStorage.setItem('slimeIntro', JSON.stringify({
+				t: Date.now(),
+				cx: r.left + r.width / 2,
+				cy: r.top + r.height * ((170 - 36) / 280),   // 슬라임 SVG(viewBox 40 36 320 280) 안의 y=170 지점 = 메인 슬라임 SVG 의 중심
+				s: r.width / 320                              // SVG 좌표 1 단위가 화면에서 차지하는 px
+			}));
+		} catch (e) { /* 저장 못 해도 이동은 그대로 */ }
+	}
+
 	function go() {
 		if (finished) return;
 		finished = true;
 		page.classList.add('is-leaving');
-		setTimeout(function () { location.replace(NEXT); }, OUT_MS);
+		setTimeout(function () { saveHandoff(); location.replace(NEXT); }, OUT_MS);
 	}
 
 	// ---- 메인 페이지 미리 받기: main.html 을 받아 거기 적힌 같은 사이트의 CSS·JS 를 캐시에 넣어 둠 ----

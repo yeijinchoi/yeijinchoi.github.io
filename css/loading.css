@@ -180,8 +180,11 @@ p.gray { font-size: 0.875em; color: #474a6b; }
 .load_skip:focus-visible { outline: 2px solid #5383F6; outline-offset: 3px; }
 
 /* 끝나면: 슬라임이 한 번 튀어 오르고 화면이 서서히 사라짐 */
-.load_page { transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
-.load_page.is-leaving { opacity: 0; transform: translateY(-10px); }
+.load_progress, .load_text, .load_slime_glow { transition: opacity 0.4s ease; }
+.load_page.is-leaving .load_progress,
+.load_page.is-leaving .load_text,
+.load_page.is-leaving .load_slime_glow { opacity: 0; }
+.load_page.is-leaving .load_slime_shadow { opacity: 0; transition: opacity 0.3s ease; }
 .load_page.is-leaving .load_slime_body { animation: ldHop 0.52s cubic-bezier(0.3, 0, 0.3, 1) forwards; }
 @keyframes ldHop {
 	0%   { transform: translateY(0) scale(1.06, 0.92); }
@@ -191,6 +194,6 @@ p.gray { font-size: 0.875em; color: #474a6b; }
 
 @media (prefers-reduced-motion: reduce) {
 	.load_slime_body, .load_slime_shadow, .load_slime .ld_eye path, .load_slime .ld_face { animation: none; }
-	.load_page { transition: none; }
+	.load_progress, .load_text, .load_slime_glow { transition: none; }
 	.load_page.is-leaving .load_slime_body { animation: none; }
 }
