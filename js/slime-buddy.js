@@ -22,9 +22,9 @@
 	var BODY_W = 268;       // 슬라임 몸통 기본 폭(SVG 좌표)
 	var BODY_H = 244;       // 슬라임 몸통 기본 높이(SVG 좌표)
 
-	// 데스크톱 / 모바일(≤767px): 몸통 폭 px, 화면 가장자리에서 떨어진 거리 px (기존 TOP 버튼 자리와 같게)
+	// 데스크톱 / 모바일(≤767px): 몸통 폭 px, 화면 오른쪽·아래 가장자리에서 떨어진 거리 px (기존 TOP 버튼보다 살짝 안쪽)
 	var SIZE = { desktop: 60, mobile: 52 };
-	var MARGIN = { desktop: 30, mobile: 16 };
+	var MARGIN = { desktop: 48, mobile: 26 };
 
 	var TIP_TEXT = '맨 위로 올라가시겠어요?';
 	var TIP_GAP = 6;        // 말풍선과 슬라임 사이 간격(px)
@@ -56,8 +56,8 @@
 			'</defs>' +
 			'<circle id="sbHit" cx="200" cy="170" r="175" fill="transparent"/>' +
 			'<path id="sbBody" d="' + BODY_PATH + '" fill="url(#sbBodyGrad)"/>' +
-			'<g class="sb-arrow"><path d="M 150 28 L 200 -18 L 250 28" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>' +
-			'<path d="M 150 28 L 200 -18 L 250 28" stroke="#5383F6" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></g>' +
+			'<g class="sb-arrow"><path d="M 160 24 L 200 -12 L 240 24" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>' +
+			'<path d="M 160 24 L 200 -12 L 240 24" stroke="#93C5FD" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>' +
 			'<g clip-path="url(#sbClip)"><ellipse cx="155" cy="100" rx="68" ry="34" transform="rotate(-28 155 100)" fill="url(#sbHiGrad)"/></g>' +
 			'<g id="sbFace">' +
 			'<g id="sbNormal">' +
