@@ -48,6 +48,7 @@ yeijinchoi.github.io/
 │   ├── gallery-slider.js   # AI 상세 페이지 화보 슬라이드(.ag_slider): 버튼·점·스와이프, 자동재생
 │   ├── mobile-nav.js       # 모바일 3줄 햄버거 메뉴 및 아코디언 드로어 토글, 스크롤 플로팅
 │   ├── work.js             # 상세 페이지 스크롤 페이드 등 보조 스크립트
+│   ├── slime-buddy.js      # 메인 슬라임 마스코트: 히어로에서 떨어져 나와 스크롤을 따라다님(섹션별 좌우 여백 자리·몸 모양 변형·속도에 따른 찌그러짐, 동작 줄이기 시 비활성)
 │   ├── top-btn.js          # 모든 페이지 공통 TOP 버튼(#topBtn): 150px 이상 내려오면 나타나고 누르면 부드럽게 맨 위로
 │   └── jquery-3.2.1.min.js # jQuery 라이브러리
 ├── font/
@@ -196,6 +197,7 @@ yeijinchoi.github.io/
 | PDF 교체 | `images/240723최예진포트폴리오.pdf` |
 | 메뉴 항목 (Works 드롭다운: Web Design / Web Publishing / AI & Creative — 메인·상세 3개 페이지 모두 동일하게 유지, 모바일 드로어 목록도 같이) / 본문 Works 하단 "상세 보기" 알약 링크 `.works_more` | `main.html` `<nav>` + 모바일 드로어는 `js/mobile-nav.js`가 `nav`를 복제해 생성 → 두 곳 확인 |
 | 슬라임 동작 | `js/blob-interactive.js` + `common.css` 히어로 구간 |
+| 슬라임 마스코트(스크롤 따라다니기) 자리·크기·모양 | `js/slime-buddy.js` 맨 위 `SLOTS`(섹션 선택자·`side` 좌우 여백·`y` 화면 높이 비율·`w` 몸통 폭·`shape`·`look`·`smile`)와 `SHAPES`(몸 모양 파라미터) / 스타일 `common.css` 맨 아래 "슬라임 마스코트" 블록. 스크롤 60px 이상이면 히어로 슬라임이 투명해지고(`html.buddy-on`) 마스코트가 이어받음. 좌우 여백이 좁은 태블릿·모바일은 가장자리에 40px로 걸쳐 있음. 섹션 선택자를 바꾸면 SLOTS 도 같이 수정 |
 | 경력 n년 차 배지 | `main.html` `.career_year_badge` + `js/career-years.js` 맨 위 `CAREER_PERIODS`(경력 근무기간, 합산 개월÷12 = n년 차, 슬라임 첫 대사 `{years}`도 같이 갱신) / 스타일 `common.css` 맨 아래 |
 | 슬라임 말풍선 대사 수정 | `js/slime-talk.js` 맨 위 `SLIME_LINES` 배열 (경력이 바뀌면 같이 수정, 마지막 줄 다음엔 처음으로 순환) / 스타일은 `common.css` 맨 아래 "슬라임 토크" 블록 |
 
