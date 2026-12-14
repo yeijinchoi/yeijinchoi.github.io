@@ -3151,12 +3151,12 @@ html.buddy-ready .top_btn_main { display: none !important; }
 		rgba(83, 131, 246, 0.07) 93%,
 		rgba(83, 131, 246, 0) 100%);
 }
-/* 몸 아래로 깔리는 입체 그림자(기존 SVG 드롭섀도 dy 26 대신): 넓고 옅은 것 + 몸 바로 밑 진한 것 두 겹 */
+/* 몸 아래로 깔리는 입체 그림자(기존 SVG 드롭섀도 dy 26 대신): 아래로 길게 번지는 넓고 옅은 것 + 몸 바로 밑 진한 것 두 겹 */
 .blob_stage .blob_aura::after {
-	left: 12%; top: 79%; width: 76%; height: 26%;
+	left: 6%; top: 77%; width: 88%; height: 36%;
 	background:
-		radial-gradient(closest-side, rgba(28, 64, 178, 0.34) 0%, rgba(28, 64, 178, 0.22) 40%, rgba(28, 64, 178, 0.08) 75%, rgba(28, 64, 178, 0) 100%) center 30% / 62% 60% no-repeat,
-		radial-gradient(closest-side, rgba(83, 131, 246, 0.26) 0%, rgba(83, 131, 246, 0.12) 55%, rgba(83, 131, 246, 0) 100%) center / 100% 100% no-repeat;
+		radial-gradient(closest-side, rgba(28, 64, 178, 0.30) 0%, rgba(28, 64, 178, 0.21) 38%, rgba(28, 64, 178, 0.08) 72%, rgba(28, 64, 178, 0) 100%) center 20% / 64% 58% no-repeat,
+		radial-gradient(closest-side, rgba(83, 131, 246, 0.24) 0%, rgba(83, 131, 246, 0.13) 50%, rgba(83, 131, 246, 0) 100%) center 28% / 96% 100% no-repeat;
 }
 
 /* ============================================================
