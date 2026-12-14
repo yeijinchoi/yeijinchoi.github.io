@@ -1,5 +1,6 @@
 /* +++++++++++++++++++ loading.css +++++++++++++++++++ */
 /* 2026-11-05 개편: flex 수직·수평 중앙정렬, 모바일 잘림·하단 쏠림 해결 */
+/* 2026-12-14 고도화: 슬라임 + 실제 진행률 + 부드러운 전환 (js/loading.js) */
 
 body { overflow: hidden; }
 
@@ -23,12 +24,6 @@ body { overflow: hidden; }
 	width: 100%;
 	max-width: 540px;
 	margin: 0 auto;
-}
-
-.load_page img {
-	margin-top: 0 !important;
-	width: 160px;
-	height: 160px;
 }
 
 .load_text {
@@ -71,4 +66,131 @@ p.gray { font-size: 0.875em; color: #474a6b; }
 	word-break: keep-all;
 }
 
-.load_text .load_count { margin-top: 24px; font-size: 0.85em; }
+
+/* ============================================================
+   슬라임 : 히어로와 같은 블루 슬라임이 통통 튀며 기다림
+   ============================================================ */
+.load_slime {
+	position: relative;
+	width: 200px;
+	height: 190px;
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
+	margin: 0 auto;
+}
+.load_slime_glow {
+	position: absolute;
+	left: 50%; top: 46%;
+	width: 220px; height: 220px;
+	margin: -110px 0 0 -110px;
+	background: radial-gradient(closest-side, rgba(83, 131, 246, 0.26), rgba(83, 131, 246, 0) 100%);
+	pointer-events: none;
+}
+.load_slime_body {
+	position: relative;
+	margin-bottom: 18px;
+	transform-origin: 50% 100%;
+	animation: ldBounce 1.8s cubic-bezier(0.3, 0, 0.3, 1) infinite;
+}
+.load_slime_body svg { display: block; overflow: visible; }
+.load_slime_shadow {
+	position: absolute;
+	left: 50%; bottom: 6px;
+	width: 112px; height: 14px;
+	margin-left: -56px;
+	background: radial-gradient(closest-side, rgba(28, 64, 178, 0.28), rgba(28, 64, 178, 0) 100%);
+	animation: ldShadow 1.8s cubic-bezier(0.3, 0, 0.3, 1) infinite;
+}
+@keyframes ldBounce {
+	0%   { transform: translateY(0) scale(1, 1); }
+	10%  { transform: translateY(0) scale(1.07, 0.91); }     /* 웅크림 */
+	38%  { transform: translateY(-30px) scale(0.95, 1.07); } /* 점프 */
+	66%  { transform: translateY(0) scale(1.08, 0.9); }      /* 착지 */
+	82%  { transform: translateY(0) scale(0.98, 1.03); }
+	100% { transform: translateY(0) scale(1, 1); }
+}
+@keyframes ldShadow {
+	0%, 100% { transform: scale(1); opacity: 1; }
+	38%      { transform: scale(0.72); opacity: 0.55; }
+	66%      { transform: scale(1.06); opacity: 1; }
+}
+/* 눈: 깜빡이고, 가끔 양옆을 살핌 */
+.load_slime .ld_eye path { transform-box: fill-box; transform-origin: center; animation: ldBlink 4.6s infinite; }
+.load_slime .ld_face { animation: ldLook 6s ease-in-out infinite; }
+@keyframes ldBlink {
+	0%, 44%, 50%, 100% { transform: scaleY(1); }
+	47%                { transform: scaleY(0.1); }
+}
+@keyframes ldLook {
+	0%, 18%  { transform: translateX(0); }
+	28%, 46% { transform: translateX(-9px); }
+	58%, 76% { transform: translateX(9px); }
+	88%, 100%{ transform: translateX(0); }
+}
+
+/* ============================================================
+   진행률
+   ============================================================ */
+.load_progress { width: 100%; max-width: 280px; margin: 14px auto 0; }
+.load_bar {
+	position: relative;
+	height: 6px;
+	border-radius: 50px;
+	background: #E2E5EA;
+	overflow: hidden;
+}
+.load_bar_fill {
+	display: block;
+	height: 100%;
+	border-radius: 50px;
+	background: linear-gradient(90deg, #5383F6, #93C5FD);
+	transform: scaleX(0);
+	transform-origin: 0 50%;
+	will-change: transform;
+}
+.load_status {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 12px;
+	margin-top: 10px;
+	font-size: 12px;
+	line-height: 1.4;
+	color: #555;
+}
+.load_status b { font-weight: 700; color: #5383F6; font-variant-numeric: tabular-nums; }
+
+/* 바로 들어가기 */
+.load_skip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin-top: 22px;
+	padding: 8px 16px;
+	border-radius: 50px;
+	background: #EEF0F4;
+	color: #555;
+	font-size: 12px;
+	font-weight: 500;
+	text-decoration: none;
+	transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease, color 0.2s ease;
+}
+.load_skip:hover { transform: translateY(-3px); background: #5383F6; color: #fff; }
+.load_skip:focus-visible { outline: 2px solid #5383F6; outline-offset: 3px; }
+
+/* 끝나면: 슬라임이 한 번 튀어 오르고 화면이 서서히 사라짐 */
+.load_page { transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+.load_page.is-leaving { opacity: 0; transform: translateY(-10px); }
+.load_page.is-leaving .load_slime_body { animation: ldHop 0.52s cubic-bezier(0.3, 0, 0.3, 1) forwards; }
+@keyframes ldHop {
+	0%   { transform: translateY(0) scale(1.06, 0.92); }
+	45%  { transform: translateY(-46px) scale(0.94, 1.1); }
+	100% { transform: translateY(-14px) scale(1, 1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.load_slime_body, .load_slime_shadow, .load_slime .ld_eye path, .load_slime .ld_face { animation: none; }
+	.load_page { transition: none; }
+	.load_page.is-leaving .load_slime_body { animation: none; }
+}

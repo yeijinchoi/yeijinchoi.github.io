@@ -23,7 +23,7 @@
 ```
 yeijinchoi.github.io/
 ├── CLAUDE.md               # PC 클로드용 프로젝트 가이드 문서 (본 파일)
-├── index.html              # 인트로/로딩 페이지 (3초 카운트다운 후 main.html 자동 이동)
+├── index.html              # 인트로/로딩 페이지: 슬라임 + 실제 진행률(메인의 CSS·JS 미리 받기) + 단계별 문구, 끝나면 main.html 로 부드럽게 이동(js/loading.js)
 ├── main.html               # 포트폴리오 메인 페이지
 ├── web_work.html           # Works 상세 페이지 (웹퍼블리싱 & 웹디자인 지그재그 목업)
 ├── webDesign_work.html     # Works 상세 페이지 (웹디자인 전용 프로젝트)
@@ -49,6 +49,7 @@ yeijinchoi.github.io/
 │   ├── mobile-nav.js       # 모바일 3줄 햄버거 메뉴 및 아코디언 드로어 토글, 스크롤 플로팅
 │   ├── work.js             # 상세 페이지 스크롤 페이드 등 보조 스크립트
 │   ├── slime-buddy.js      # 메인 슬라임 마스코트 = 메인의 TOP 버튼: 스크롤 70px 이상이면 히어로 슬라임이 오른쪽 아래(기존 TOP 버튼 자리)로 내려와 앉고, 머리 위 화살표가 오르내려 버튼임을 알리고, 호버하면 왼쪽에 유리 말풍선 "맨 위로 올라가시겠어요?", 누르면 방긋·통통 튀며 맨 위로(동작 줄이기 시 비활성 → 기존 #topBtn 사용)
+│   ├── loading.js          # 인트로 화면 진행률·미리 받기·전환(최소 2.6초 표시, 최대 7초 대기, 바로 들어가기, 동작 줄이기 대응)
 │   ├── top-btn.js          # 모든 페이지 공통 TOP 버튼(#topBtn): 150px 이상 내려오면 나타나고 누르면 부드럽게 맨 위로
 │   └── jquery-3.2.1.min.js # jQuery 라이브러리
 ├── font/
@@ -195,6 +196,7 @@ yeijinchoi.github.io/
 | Mobile UI/UX 섹션 (이미지 없이 "PDF 포트폴리오에서 확인" 안내 카드 + 다운로드 버튼) | `main.html` `.Mobile_section` `.pdf_card` / 스타일 `common.css` 맨 아래 |
 | TOP 버튼 (메인·상세 5개 페이지 공통, **메인은 슬라임 마스코트가 대신하고 `#topBtn` 은 동작 줄이기용 대체**) | 각 HTML 맨 위 `<button class="top_btn_main" id="topBtn">` + `js/top-btn.js`(표시 기준 `SHOW_AFTER`) / 스타일 `common.css` 맨 아래 "TOP 버튼" 블록. 새 페이지를 만들면 같은 버튼과 스크립트를 추가 |
 | 방문자 분석 (Google Tag Manager `GTM-K328JFHN`) | 모든 HTML `<head>` 맨 위 GTM 스크립트 + `<body>` 바로 아래 noscript iframe. GA4 연결·이벤트는 GTM 콘솔(tagmanager.google.com)에서 관리. 새 페이지를 만들면 두 코드를 같이 복사 |
+| 로딩(인트로) 화면 | `index.html` + `css/loading.css`(맨 아래 "슬라임/진행률/바로 들어가기" 블록) + `js/loading.js` 맨 위 `NEXT`(이동할 페이지)·`MIN_MS`(최소 표시 시간)·`MAX_MS`(최대 대기)·`MESSAGES`(진행 단계별 문구). 진행률은 실제로 `main.html` 이 쓰는 같은 사이트의 CSS·JS 와 `images/profile-img.png` 를 미리 받은 비율과 시간 중 느린 쪽을 따름. 이동은 `location.replace`(뒤로가기 시 이 화면이 다시 안 뜸), JS 꺼짐 환경은 `<noscript>` meta refresh 3초. 안내 문구(Chrome 최적화·직접 디자인 노트)는 그대로 유지 |
 | PDF 교체 | `images/240723최예진포트폴리오.pdf` |
 | 메뉴 항목 (Works 드롭다운: Web Design / Web Publishing / AI & Creative — 메인·상세 3개 페이지 모두 동일하게 유지, 모바일 드로어 목록도 같이) / 본문 Works 하단 "상세 보기" 알약 링크 `.works_more` | `main.html` `<nav>` + 모바일 드로어는 `js/mobile-nav.js`가 `nav`를 복제해 생성 → 두 곳 확인 |
 | 슬라임 동작 | `js/blob-interactive.js` + `common.css` 히어로 구간 |
