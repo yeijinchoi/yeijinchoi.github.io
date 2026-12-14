@@ -3072,6 +3072,43 @@ a.ai_work_card:focus-visible { outline: 2px solid #5383F6; outline-offset: 3px; 
 	left: 22%; bottom: 3%; width: 56%; height: 8%;
 	background: radial-gradient(closest-side, rgba(28, 64, 178, 0.26), rgba(28, 64, 178, 0) 100%);
 }
+/* 머리 위 화살표: 살짝 오르내려 "맨 위로 가는 버튼"임을 알림 (SVG 좌표 단위로 움직임) */
+.slime_buddy .sb-arrow { animation: sbArrowBob 1.6s ease-in-out infinite; }
+.slime_buddy.is-hover .sb-arrow { animation-duration: 0.8s; }
+@keyframes sbArrowBob {
+	0%, 100% { transform: translateY(0); }
+	50%      { transform: translateY(-22px); }
+}
+/* 호버 말풍선: 히어로 안내 말풍선(.slime_talk_hint)과 같은 유리 질감, 꼬리는 오른쪽 아래(슬라임 쪽) */
+.slime_buddy_tip {
+	--gb-r: 16px;
+	--gb-t: 10px;
+	position: fixed;
+	left: 0;
+	top: 0;
+	z-index: 901;
+	padding: 9px 26px 9px 16px;       /* 오른쪽 26 = 꼬리 영역 10 + 안쪽 여백 16 */
+	white-space: nowrap;
+	pointer-events: none;
+	background:
+		linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 2px) 0 0 / 100% 2px no-repeat,
+		linear-gradient(135deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.22) 38%, rgba(255, 255, 255, 0) 62%),
+		rgba(232, 235, 241, 0.62);
+	-webkit-backdrop-filter: blur(20px) saturate(160%);
+	backdrop-filter: blur(20px) saturate(160%);
+	border: none;
+	border-radius: 16px;
+	box-shadow: none;
+	color: #555;
+	font-family: "SUIT", sans-serif;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.3;
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.18s ease, visibility 0.18s;
+}
+.slime_buddy_tip.on { opacity: 1; visibility: visible; }
 /* 키보드로 포커스하면 몸통 둘레에 밝은 블루 테두리 */
 .slime_buddy:focus-visible #sbBody { stroke: #93C5FD; stroke-width: 10; }
 html.buddy-on .blob_stage,
@@ -3082,5 +3119,6 @@ html.buddy-on .slime_talk {
 }
 html.buddy-ready .top_btn_main { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
-	.slime_buddy { display: none; }
+	.slime_buddy,
+	.slime_buddy_tip { display: none; }
 }

@@ -4,7 +4,9 @@
  *
  * - 스크롤을 조금 내리면 히어로 슬라임이 그 자리에서 작은 마스코트로 바뀌어 TOP 버튼 자리(오른쪽 아래)로 내려와 앉습니다.
  * - 누르면(또는 Enter/Space) 방긋 웃으며 통통 튀고 맨 위로 올라갑니다. = 메인의 TOP 버튼 역할.
- * - 마우스를 올리면 웃고, 눈은 마우스를 따라가며, 스크롤하면 몸이 살짝 출렁입니다.
+ * - 머리 위에서 위쪽 화살표가 살짝 오르내려 '맨 위로 가는 버튼'임을 알려 줍니다.
+ * - 마우스를 올리면(또는 키보드 포커스) 웃고, 왼쪽에 유리 질감 말풍선 "맨 위로 올라가시겠어요?"가 뜹니다.
+ * - 눈은 마우스를 따라가며, 스크롤하면 몸이 살짝 출렁입니다.
  * - 맨 위로 돌아오면 히어로 슬라임이 다시 나타납니다(서서히 교대).
  * - 동작 줄이기 설정에서는 동작하지 않으며, 이때는 기존 TOP 버튼(#topBtn)이 그대로 쓰입니다.
  *
@@ -24,6 +26,9 @@
 	var SIZE = { desktop: 60, mobile: 52 };
 	var MARGIN = { desktop: 30, mobile: 16 };
 
+	var TIP_TEXT = '맨 위로 올라가시겠어요?';
+	var TIP_GAP = 6;        // 말풍선과 슬라임 사이 간격(px)
+
 	var BODY_PATH = 'M 200 48 C 260 48, 320 96, 334 168 C 344 218, 328 276, 272 292 C 238 300, 162 300, 128 292 C 72 276, 56 218, 66 168 C 80 96, 140 48, 200 48 Z';
 
 	function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
@@ -42,7 +47,6 @@
 		buddy.setAttribute('role', 'button');
 		buddy.setAttribute('tabindex', '0');
 		buddy.setAttribute('aria-label', '맨 위로 이동');
-		buddy.setAttribute('title', '맨 위로');
 		buddy.innerHTML =
 			'<svg width="400" height="340" viewBox="0 0 400 340" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
 			'<defs>' +
@@ -52,6 +56,8 @@
 			'</defs>' +
 			'<circle id="sbHit" cx="200" cy="170" r="175" fill="transparent"/>' +
 			'<path id="sbBody" d="' + BODY_PATH + '" fill="url(#sbBodyGrad)"/>' +
+			'<g class="sb-arrow"><path d="M 150 28 L 200 -18 L 250 28" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>' +
+			'<path d="M 150 28 L 200 -18 L 250 28" stroke="#5383F6" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></g>' +
 			'<g clip-path="url(#sbClip)"><ellipse cx="155" cy="100" rx="68" ry="34" transform="rotate(-28 155 100)" fill="url(#sbHiGrad)"/></g>' +
 			'<g id="sbFace">' +
 			'<g id="sbNormal">' +
@@ -65,6 +71,15 @@
 			'</g>' +
 			'</svg>';
 		document.body.appendChild(buddy);
+
+		// 호버 말풍선(유리 질감, 꼬리는 js/glass-bubble.js 가 말칸과 하나의 윤곽선으로 그림)
+		var tip = document.createElement('div');
+		tip.className = 'slime_buddy_tip';
+		tip.setAttribute('aria-hidden', 'true');
+		tip.textContent = TIP_TEXT;
+		document.body.appendChild(tip);
+		if (window.GlassBubble) window.GlassBubble.attach(tip, 'br');
+		var canHover = !window.matchMedia || window.matchMedia('(hover: hover)').matches;   // 터치 화면에서는 말풍선을 띄우지 않음
 
 		var $ = function (id) { return buddy.querySelector('#' + id); };
 		var elFace = $('sbFace'), elNormal = $('sbNormal'), elSmile = $('sbSmile');
@@ -114,6 +129,8 @@
 			mode = 'hero';
 			document.documentElement.classList.remove('buddy-on');
 			buddy.classList.remove('on');
+			tip.classList.remove('on');
+			hovered = false;
 			if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
 		}
 
@@ -134,7 +151,7 @@
 		buddy.addEventListener('keydown', function (e) {
 			if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goTop(); }
 		});
-		buddy.addEventListener('mouseenter', function () { hovered = true; });
+		buddy.addEventListener('mouseenter', function () { if (canHover) hovered = true; });
 		buddy.addEventListener('mouseleave', function () { hovered = false; });
 		buddy.addEventListener('focus', function () { hovered = true; });
 		buddy.addEventListener('blur', function () { hovered = false; });
@@ -192,6 +209,15 @@
 			var breathe = 1 + Math.sin(time * 1.3) * 0.012;
 			var drawX = st.x, drawY = st.y + bob + hopY;
 			buddy.style.transform = 'translate3d(' + (drawX - 200).toFixed(1) + 'px,' + (drawY - 170).toFixed(1) + 'px,0) rotate(' + rot.toFixed(2) + 'deg) scale(' + (st.s * sx * breathe).toFixed(4) + ',' + (st.s * sy * breathe).toFixed(4) + ')';
+
+			// ---- 호버 말풍선: 슬라임 왼쪽, 꼬리가 슬라임을 향함 ----
+			buddy.classList.toggle('is-hover', hovered);
+			tip.classList.toggle('on', hovered);
+			if (hovered) {
+				var tw = tip.offsetWidth, th = tip.offsetHeight;
+				var bodyLeft = drawX - (BODY_W / 2) * st.s;
+				tip.style.transform = 'translate3d(' + Math.round(bodyLeft - TIP_GAP - tw) + 'px,' + Math.round(drawY + 8 - th) + 'px,0)';
+			}
 
 			// ---- 표정 ----
 			var wantSmile = hovered || performance.now() < smileUntil;
